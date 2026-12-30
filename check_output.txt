@@ -1,0 +1,54 @@
+Local proof and example checks, 30 December 2026
+Node.js v24.22.3
+Python 3.14.4
+
+$ node audit-joins.js
+{
+  sizes: [
+      2,  5, 29, 83, 127,
+    125, 69, 30,  8,   2,
+      1
+  ],
+  types: 479,
+  slots: 917,
+  tested: 613266,
+  passed: 16735,
+  links: 9325,
+  pruning: [ [ 389, 8665 ], [ 389, 8665 ] ]
+}
+PASS. All splits, all surviving types and links certified. { tightTypes: 268, tightLinks: 1289 }
+PASS. Degree inequality certified. { exactTypes: 249, exactLinks: 2945 }
+PASS. Equality case. {
+  pruning: [ [ 51, 190 ], [ 14, 81 ], [ 12, 73 ], [ 12, 73 ] ],
+  loads: [
+    3, 4, 4, 4, 6,
+    5, 5, 6, 6, 6,
+    6, 6
+  ]
+}
+PASS. Partial bound certified. { sharpTypes: 184, sharpLinks: 4837 }
+Recomputed neighborhood counts [
+    2,  5, 29, 83, 127,
+  125, 69, 30,  8,   2,
+    1
+]
+Independent join trials 1615878 distinct links 9325
+Join and charge cross-check passed { retained: 389, nlinks: 8665 }
+Additional table cross-check passed { budget: 0, exactNodes: 249, exactPairs: 2945 }
+Additional table cross-check passed { budget: 240, exactNodes: 184, exactPairs: 4837 }
+
+$ python -I -B verify.py
+Independent type counts from two rows: [5, 29, 83, 127, 125, 69, 30, 8, 2, 1]
+Types and slots: 479 917
+Joins tested and distinct links: 613266 9325
+Surviving types and links: 389 8665
+certificate.json passed. Tight types and links: (268, 1289)
+structure.json passed. Tight types and links: (249, 2945)
+Structural equality types and links: 12 73
+partial.json passed. Tight types and links: (184, 4837)
+PASS
+
+$ python -I -B witness.py
+216 sites, 648 bonds, 4+2 splits, weights and commutations OK
+All 216 designated squares give +I
+Signed checks consistent. Ranks 214 local, 217 with windings
